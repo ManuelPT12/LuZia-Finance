@@ -1,0 +1,41 @@
+# Secretos y entorno — NUNCA versionar
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Entorno virtual
+.venv/
+venv/
+env/
+
+# Herramientas de desarrollo
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.vscode/
+.idea/
+*.swp
+
+# Datos y outputs generados — no versionar, regenerables
+data/raw/
+data/processed/
+data/cache/
+outputs/
+
+# El indice RAG si se quiere regenerar en despliegue
+# Descomenta la siguiente linea si NO quieres versionar el indice:
+# data/embeddings/
+
+# Logs
+logs/
+*.log

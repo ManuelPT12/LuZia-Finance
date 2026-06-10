@@ -1,0 +1,59 @@
+[project]
+name = "luzia-finance"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "python-dotenv>=1.0.0",
+    "typer>=0.12.0",
+]
+
+[project.scripts]
+luzia-analyze = "luzia_finance.main:app"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.ruff.lint.per-file-ignores]
+# matplotlib.use("Agg") debe llamarse antes de importar pyplot — E402 intencional
+"src/luzia_finance/analytics/charts.py" = ["E402"]
+# Cadenas de UI/prompt largas — no conviene partir semanticamente
+"pages/*.py" = ["E501"]
+"app.py" = ["E501"]
+"scripts/*.py" = ["E501", "E402", "I001"]
+# Strings de prompts LLM y mensajes del chatbot — longitud semantica, no de codigo
+"src/luzia_finance/llm/prompts.py" = ["E501"]
+"src/luzia_finance/llm/chatbot.py" = ["E501"]
+"src/luzia_finance/llm/general_chat.py" = ["E501"]
+"src/luzia_finance/llm/intent_router.py" = ["E501"]
+# Template markdown y mensajes de informe — strings que no se pueden partir
+"src/luzia_finance/core/report.py" = ["E501"]
+# Diccionario de tickers con formato tabular alineado — E501 intencional
+"src/luzia_finance/core/resolver.py" = ["E501"]
+# Mensajes de error largos en validadores — no se pueden partir sin perder claridad
+"src/luzia_finance/core/validator.py" = ["E501"]
+# Mensajes de log y strings de inicializacion
+"src/luzia_finance/llm/report_generator.py" = ["E501"]
+"src/luzia_finance/main.py" = ["E501"]
+"src/luzia_finance/market_data/fetcher.py" = ["E501"]
+"src/luzia_finance/news/fetcher.py" = ["E501"]
+"src/luzia_finance/rag/chunker.py" = ["E501"]
+"src/luzia_finance/rag/retriever.py" = ["E501"]
+# URLs de SEC EDGAR, paths y mensajes de log largos
+"src/luzia_finance/sec_edgar/*.py" = ["E501"]
+# CSS inline y HTML de ui_styles — strings de estilos que no se pueden partir
+"src/luzia_finance/utils/ui_styles.py" = ["E501"]
+# Tests — strings de test y datos de fixture
+"tests/*.py" = ["E501", "I001"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

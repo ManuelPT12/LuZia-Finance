@@ -8,6 +8,7 @@ load_dotenv()
 BASE_DIR: Path = Path(__file__).parent.parent.parent
 
 DATA_DIR: Path = BASE_DIR / "data"
+UNIVERSES_DIR: Path = DATA_DIR / "universes"
 RAW_DIR: Path = DATA_DIR / "raw"
 PROCESSED_DIR: Path = DATA_DIR / "processed"
 EMBEDDINGS_DIR: Path = DATA_DIR / "embeddings"

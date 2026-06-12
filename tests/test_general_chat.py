@@ -1,9 +1,11 @@
 """Tests del chatbot financiero general."""
 
 from luzia_finance.llm.general_chat import (
+    _CORRECT_LIMITATION,
     _REJECTION_OUT_OF_SCOPE,
     _REJECTION_PREDICTION,
     _REJECTION_RECOMMENDATION,
+    _has_false_availability_claim,
     chat_general,
 )
 
@@ -224,6 +226,36 @@ class TestNoInventedData:
 # ---------------------------------------------------------------------------
 # Contexto activo no contamina resultado nuevo
 # ---------------------------------------------------------------------------
+
+
+class TestFalseAvailabilityGuardrail:
+    def test_detects_knowledge_cutoff(self):
+        text = "Basado en mi conocimiento se actualiza hasta 2023..."
+        assert _has_false_availability_claim(text)
+
+    def test_detects_yahoo_finance_redirect(self):
+        text = "No tengo acceso a datos actualizados. Consulta Yahoo Finance."
+        assert _has_false_availability_claim(text)
+
+    def test_detects_bloomberg_redirect(self):
+        assert _has_false_availability_claim("utiliza Bloomberg para datos actuales")
+
+    def test_detects_training_data(self):
+        assert _has_false_availability_claim("basado en conocimiento de entrenamiento")
+
+    def test_does_not_flag_normal_text(self):
+        assert not _has_false_availability_claim(
+            "La volatilidad anualizada de TSLA es del 55%."
+        )
+
+    def test_does_not_flag_correct_limitation(self):
+        assert not _has_false_availability_claim(_CORRECT_LIMITATION)
+
+    def test_correct_limitation_content(self):
+        assert (
+            "último cierre" in _CORRECT_LIMITATION
+            or "cache" in _CORRECT_LIMITATION.lower()
+        )
 
 
 class TestContextIsolation:

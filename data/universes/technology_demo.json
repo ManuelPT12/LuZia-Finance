@@ -1,0 +1,8 @@
+{
+  "id": "technology_demo",
+  "name": "Tecnologicas seleccionadas - demo educativa",
+  "description": "Muestra representativa de grandes tecnologicas para exploracion historica.",
+  "tickers": ["AAPL", "MSFT", "NVDA", "GOOGL", "META", "AMZN", "AMD", "INTC", "ADBE", "CRM"],
+  "updated_at": "2026-06-12",
+  "limitation": "Universo educativo estatico. No representa necesariamente la composicion actual de un indice oficial."
+}

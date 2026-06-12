@@ -152,7 +152,10 @@ def chat(
         )
         if len(text.strip()) < _MIN_CHARS:
             return _FALLBACK_INSUFICIENTE
-        return text
+        from luzia_finance.agents.reviewer_agent import enforce
+
+        safe, _ = enforce(text)
+        return safe
     except Exception as exc:
         logger.warning("Groq chat error: %s", exc)
         return _keyword_fallback(question, result)

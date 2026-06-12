@@ -78,6 +78,32 @@ _KNOWN_ASSETS: dict[str, dict[str, str]] = {
 }
 
 
+def _augment_with_catalog() -> None:
+    """Anade los descriptores del catalogo (materias primas y ETFs proxy) al
+    conjunto de activos conocidos, para que el resolver devuelva nombre y sector
+    coherentes sin duplicar la metadata.
+    """
+    from luzia_finance.catalog.descriptor import ASSET_CATALOG
+
+    _SECTOR_BY_TYPE = {
+        "commodity_future": "Materias primas",
+        "commodity_etf": "Materias primas",
+        "index_fund_proxy": "ETF indexado",
+        "etf": "ETF",
+    }
+    for symbol, desc in ASSET_CATALOG.items():
+        _KNOWN_ASSETS.setdefault(
+            symbol,
+            {
+                "name": desc.display_name,
+                "sector": _SECTOR_BY_TYPE.get(desc.asset_type, desc.category),
+            },
+        )
+
+
+_augment_with_catalog()
+
+
 def resolve_ticker(ticker: str) -> AssetInfo:
     ticker_upper = ticker.upper()
     if ticker_upper in _KNOWN_ASSETS:

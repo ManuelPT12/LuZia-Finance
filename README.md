@@ -15,6 +15,10 @@ Combina recuperacion documental (RAG), datos de mercado via API y metricas estad
 - Genera un informe estructurado en Markdown.
 - Ofrece un chatbot contextual basado en el informe activo (con Groq o fallback por palabras clave).
 - Muestra noticias recientes del activo via yfinance con cache de 1 hora.
+- Compara activos (base 100, drawdown, volatilidad movil) y ofrece un screener educativo por criterios historicos.
+- Soporta materias primas (oro, plata, petroleo WTI/Brent, gas natural, cobre) como futuros continuos y ETFs proxy de estrategias indexadas (SPY, VOO, QQQ, VT, VTI, VEA, IEMG), siempre con instrumento, simbolo, tipo, categoria, fuente y limitaciones explicitas (aviso de futuro; ETF proxy != fondo indexado tradicional). No aplica SEC EDGAR a estos instrumentos.
+- Recoge feedback local (Util / No util con motivos y comentario) en SQLite, sin DB externa.
+- Tema visual verde financiero centralizado (paleta CSS unica).
 - Guarda un historial de informes descargables.
 
 ## Que no hace

@@ -52,8 +52,15 @@ select = ["E", "F", "I"]
 "src/luzia_finance/sec_edgar/*.py" = ["E501"]
 # CSS inline y HTML de ui_styles — strings de estilos que no se pueden partir
 "src/luzia_finance/utils/ui_styles.py" = ["E501"]
+# Strings de UI, mensajes de chat y labels de paneles
+"src/luzia_finance/ui/*.py" = ["E501"]
+# Strings de graficos y labels de ejes Plotly
+"src/luzia_finance/visualization/*.py" = ["E501"]
 # Tests — strings de test y datos de fixture
 "tests/*.py" = ["E501", "I001"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = [
+    "network: test que requiere acceso a internet (yfinance, Groq, SEC EDGAR) o descarga de modelos (Hugging Face/ChromaDB). Se omite por defecto; usar --run-network para ejecutarlo.",
+]

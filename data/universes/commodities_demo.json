@@ -1,0 +1,8 @@
+{
+  "id": "commodities_demo",
+  "name": "Materias primas - demo educativa",
+  "description": "Muestra educativa de futuros continuos de metales, energia y metales industriales (oro, plata, petroleo WTI y Brent, gas natural y cobre).",
+  "tickers": ["GC=F", "SI=F", "CL=F", "BZ=F", "NG=F", "HG=F"],
+  "updated_at": "2026-06-12",
+  "limitation": "Universo educativo estatico. Los futuros y los ETFs proxy no son equivalentes y pueden comportarse de forma distinta. No se aplica analisis documental SEC EDGAR a materias primas."
+}

@@ -1,0 +1,8 @@
+{
+  "id": "ibex35_sample",
+  "name": "Muestra IBEX 35 - demo educativa",
+  "description": "Pequena muestra de valores del IBEX 35 para exploracion historica.",
+  "tickers": ["SAN", "BBVA", "ITX", "IBE", "TEF", "REP", "AMS"],
+  "updated_at": "2026-06-12",
+  "limitation": "Muestra educativa estatica. No es el IBEX 35 completo ni refleja su composicion oficial actual."
+}

@@ -77,3 +77,29 @@ def mean_return_annualized(returns: list[float], trading_days: int = 252) -> flo
     if not returns:
         raise ValueError("La lista de retornos esta vacia.")
     return (sum(returns) / len(returns)) * trading_days
+
+
+def rolling_volatility(
+    closes: list[float],
+    window: int = 30,
+    trading_days: int = 252,
+) -> list[float]:
+    """Volatilidad movil anualizada usando desviacion estandar muestral.
+
+    Devuelve una lista de longitud max(0, len(returns) - window).
+    Cada elemento es la std muestral de la ventana × sqrt(trading_days).
+    Devuelve lista vacia si no hay suficientes datos.
+    """
+    if len(closes) < window + 2:
+        return []
+    returns = compute_returns(closes)
+    result: list[float] = []
+    for i in range(window, len(returns)):
+        window_slice = returns[i - window : i]
+        n = len(window_slice)
+        if n < 2:
+            continue
+        mean = sum(window_slice) / n
+        variance = sum((r - mean) ** 2 for r in window_slice) / (n - 1)
+        result.append(math.sqrt(variance) * math.sqrt(trading_days))
+    return result

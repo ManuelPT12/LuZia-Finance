@@ -86,6 +86,43 @@ _INSUFFICIENT_DATA = (
     "o puedes ejecutar un nuevo analisis desde el panel lateral."
 )
 
+# Frases que el LLM genera incorrectamente cuando LuzIA sí puede resolver la consulta.
+_FALSE_AVAIL_PHRASES: tuple[str, ...] = (
+    "conocimiento se actualiza hasta",
+    "conocimiento llega hasta",
+    "datos hasta 2023",
+    "datos hasta el 2023",
+    "basado en datos de entrenamiento",
+    "conocimiento de entrenamiento",
+    "no tengo acceso a datos actualizados",
+    "no tengo acceso a datos en tiempo real",
+    "no tengo acceso a informacion en tiempo real",
+    "consulta yahoo finance",
+    "utiliza yahoo finance",
+    "consulta bloomberg",
+    "utiliza bloomberg",
+    "consulta una plataforma de trading",
+    "utiliza una plataforma de trading",
+    "plataforma especializada",
+)
+
+_CORRECT_LIMITATION = (
+    "Los datos mostrados proceden del último cierre disponible o de caché local "
+    "y no representan necesariamente una cotización intradía en tiempo real. "
+    "Puedo consultar históricos, calcular métricas de riesgo y recuperar noticias "
+    "recientes para activos del catálogo. "
+    "Para lanzar un análisis completo, indícame la empresa y el periodo deseado."
+)
+
+_PURELY_EDUCATIONAL_INTENTS: frozenset[str] = frozenset(
+    {"educational", "recommendation", "price_prediction", "out_of_scope"}
+)
+
+
+def _has_false_availability_claim(text: str) -> bool:
+    lower = text.lower()
+    return any(p in lower for p in _FALSE_AVAIL_PHRASES)
+
 
 def _strip_think(text: str) -> str:
     return _THINK_RE.sub("", text).strip()
@@ -211,7 +248,20 @@ def chat_general(
         )
         if len(text.strip()) < _MIN_CHARS:
             return _INSUFFICIENT_DATA
-        return text
+        if (
+            _has_false_availability_claim(text)
+            and intent not in _PURELY_EDUCATIONAL_INTENTS
+        ):
+            logger.warning(
+                "LLM returned false availability claim (intent=%s); "
+                "replacing with correct limitation.",
+                intent,
+            )
+            return _CORRECT_LIMITATION
+        from luzia_finance.agents.reviewer_agent import enforce
+
+        safe, _ = enforce(text)
+        return safe
     except Exception as exc:
         logger.warning("Groq general chat error: %s", exc)
         if active_result is not None:

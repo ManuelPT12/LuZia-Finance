@@ -1,0 +1,8 @@
+{
+  "id": "nasdaq_sample",
+  "name": "Muestra Nasdaq - demo educativa",
+  "description": "Pequena muestra de valores cotizados en el Nasdaq para exploracion historica.",
+  "tickers": ["AAPL", "MSFT", "NVDA", "GOOGL", "META", "AMZN", "TSLA", "AVGO", "PEP", "COST"],
+  "updated_at": "2026-06-12",
+  "limitation": "Muestra educativa estatica. No es el Nasdaq completo ni refleja su composicion oficial actual."
+}

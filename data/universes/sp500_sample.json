@@ -1,0 +1,8 @@
+{
+  "id": "sp500_sample",
+  "name": "Muestra S&P 500 - demo educativa",
+  "description": "Pequena muestra de valores presentes en el S&P 500 para exploracion historica.",
+  "tickers": ["AAPL", "MSFT", "NVDA", "JPM", "JNJ", "WMT", "XOM", "PG", "V", "MA"],
+  "updated_at": "2026-06-12",
+  "limitation": "Muestra educativa estatica. No es el S&P 500 completo ni refleja su composicion oficial actual."
+}

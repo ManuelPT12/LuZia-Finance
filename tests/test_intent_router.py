@@ -3,6 +3,7 @@
 from luzia_finance.llm.intent_router import (
     extract_period,
     extract_ticker,
+    extract_tickers,
     route_intent,
 )
 from luzia_finance.core.resolver import resolve_ticker, DataStatus
@@ -148,7 +149,8 @@ class TestRouteIntentNews:
         assert route_intent("ultimas noticias de Apple") == "news"
 
     def test_novedades_tesla(self):
-        assert route_intent("novedades de Tesla esta semana") == "news"
+        # Etapa 6: "novedades de" se trata como contexto (market_overview).
+        assert route_intent("novedades de Tesla esta semana") == "market_overview"
 
 
 # ---------------------------------------------------------------------------
@@ -419,3 +421,122 @@ class TestResolverCatalogoSincronizado:
     def test_shop_ticker_extraido_del_mensaje(self):
         ticker = extract_ticker("Analiza Shopify en 1y")
         assert ticker == "SHOP"
+
+
+# ---------------------------------------------------------------------------
+# extract_tickers — multi-ticker (Fase 2)
+# ---------------------------------------------------------------------------
+
+
+class TestExtractTickers:
+    def test_dos_tickers_explicitos(self):
+        result = extract_tickers("Compara AMD y NVDA")
+        assert "AMD" in result
+        assert "NVDA" in result
+        assert len(result) == 2
+
+    def test_dos_nombres(self):
+        result = extract_tickers("Compara Apple y Microsoft")
+        assert "AAPL" in result
+        assert "MSFT" in result
+
+    def test_tres_tickers(self):
+        result = extract_tickers("Analiza AAPL MSFT y GOOGL juntos")
+        assert len(result) == 3
+        assert "AAPL" in result
+        assert "MSFT" in result
+        assert "GOOGL" in result
+
+    def test_limita_a_cuatro(self):
+        result = extract_tickers("AAPL MSFT GOOGL AMZN TSLA")
+        assert len(result) == 4
+
+    def test_un_solo_ticker(self):
+        result = extract_tickers("Analiza Tesla")
+        assert result == ["TSLA"]
+
+    def test_sin_ticker(self):
+        result = extract_tickers("que es el drawdown?")
+        assert result == []
+
+    def test_no_duplicados(self):
+        result = extract_tickers("Compara Apple AAPL en 1y")
+        assert result.count("AAPL") == 1
+
+    def test_ticker_desconocido_no_incluido(self):
+        result = extract_tickers("Compara XYZZZZ y AAPL")
+        assert "XYZZZZ" not in result
+        assert "AAPL" in result
+
+
+# ---------------------------------------------------------------------------
+# route_intent — comparacion de activos (Fase 2)
+# ---------------------------------------------------------------------------
+
+
+class TestRouteIntentCompanyComparison:
+    def test_compara_dos_tickers(self):
+        assert route_intent("Compara AMD y Nvidia en 2 anos") == "company_comparison"
+
+    def test_vs_dos_tickers(self):
+        assert route_intent("AMD vs NVDA en 1y") == "company_comparison"
+
+    def test_tres_activos(self):
+        assert (
+            route_intent("Compara Apple, Microsoft y Google en 1 ano")
+            == "company_comparison"
+        )
+
+    def test_cual_mayor_drawdown(self):
+        assert (
+            route_intent("Cual ha tenido mayor drawdown entre TSLA y NVDA?")
+            == "company_comparison"
+        )
+
+    def test_mas_rentable(self):
+        assert (
+            route_intent("Cual ha sido mas rentable AMD o Intel?")
+            == "company_comparison"
+        )
+
+    def test_compara_sin_ticker_suficiente_no_es_comparison(self):
+        # Solo 1 ticker reconocido → no es comparacion
+        intent = route_intent("Compara Tesla en 1y")
+        assert intent != "company_comparison"
+
+    def test_compara_sin_ticker_alguno_no_es_comparison(self):
+        intent = route_intent("Compara estas dos empresas")
+        assert intent != "company_comparison"
+
+
+# ---------------------------------------------------------------------------
+# route_intent — vista rapida del activo (Fase 2)
+# ---------------------------------------------------------------------------
+
+
+class TestRouteIntentMarketOverview:
+    def test_como_va_nvidia(self):
+        assert route_intent("Como va Nvidia?") == "market_overview"
+
+    def test_que_esta_pasando_tesla(self):
+        assert route_intent("Que esta pasando con Tesla?") == "market_overview"
+
+    def test_situacion_actual_apple(self):
+        assert route_intent("Situacion actual de Apple") == "market_overview"
+
+    def test_que_pasa_con_msft(self):
+        assert route_intent("Que pasa con MSFT?") == "market_overview"
+
+    def test_cuentame_sobre_amd(self):
+        assert route_intent("Cuentame sobre AMD") == "market_overview"
+
+    def test_como_va_sin_ticker_no_es_overview(self):
+        intent = route_intent("Como va el mercado en general?")
+        assert intent != "market_overview"
+
+    def test_noticias_sigue_siendo_news(self):
+        assert route_intent("Noticias recientes de AAPL") == "news"
+
+    def test_novedades_es_market_overview(self):
+        # Etapa 6: "novedades de" es contexto reciente -> market_overview.
+        assert route_intent("novedades de Tesla esta semana") == "market_overview"

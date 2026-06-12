@@ -52,14 +52,14 @@ def _read_question(report_path: Path) -> str:
 # ---------------------------------------------------------------------------
 
 render_hero(
-    "Mis analisis",
+    "Mis análisis",
     "Historial de informes generados localmente",
     dark=True,
 )
 
 if not REPORTS_DIR.exists():
     st.info(
-        "Todavia no se ha generado ningun analisis. Ve a 'Analizar empresa' para empezar."
+        "Todavía no se ha generado ningún análisis. Ve a 'Análisis manual' para empezar."
     )
     st.stop()
 
@@ -75,7 +75,7 @@ if not runs:
     )
     st.stop()
 
-st.caption(f"{len(runs)} analisis guardados.")
+st.caption(f"{len(runs)} análisis guardados.")
 st.divider()
 
 for run_dir in runs:

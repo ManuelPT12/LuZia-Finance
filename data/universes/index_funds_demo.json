@@ -1,0 +1,8 @@
+{
+  "id": "index_funds_demo",
+  "name": "ETFs proxy de estrategias indexadas - demo educativa",
+  "description": "Muestra educativa de ETFs liquidos usados como proxy de estrategias indexadas (S&P 500, Nasdaq 100, mercado total EE.UU., global, desarrollados ex-EE.UU. y emergentes).",
+  "tickers": ["SPY", "VOO", "QQQ", "VT", "VTI", "VEA", "IEMG"],
+  "updated_at": "2026-06-12",
+  "limitation": "Para facilitar la comparacion historica, LuzIA Finance utiliza ETFs liquidos como proxy de estrategias indexadas. Un ETF cotizado y un fondo indexado tradicional no son exactamente el mismo producto."
+}

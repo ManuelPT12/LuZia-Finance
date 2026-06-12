@@ -39,3 +39,9 @@ outputs/
 # Logs
 logs/
 *.log
+
+# Feedback local (SQLite)
+data/feedback.db
+
+# Claude Code
+.claude/
